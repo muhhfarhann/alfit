@@ -11,13 +11,13 @@ import {
 import { getFirestore, type Firestore } from "firebase/firestore";
 
 export const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY ?? "AIzaSyBKdyF4BbMogs7jpORJc3LABnLd_dHVkf0",
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ?? "allfit-adc56.firebaseapp.com",
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ?? "allfit-adc56",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY ?? "AIzaSyD0xvNQGtg0jTDxIpMwgEZynr_HalEwOEo",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ?? "alfit-98363.firebaseapp.com",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ?? "alfit-98363",
   storageBucket:
-    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ?? "allfit-adc56.firebasestorage.app",
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID ?? "950558098367",
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID ?? "1:950558098367:web:528fa66609b3d00505d70a",
+    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ?? "alfit-98363.firebasestorage.app",
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID ?? "228536270983",
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID ?? "1:228536270983:web:ac587e1cc020bdd579b822",
 };
 
 let app: FirebaseApp | undefined;
