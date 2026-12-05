@@ -211,7 +211,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           setState(merged);
           remoteLoaded.current = true;
         }
-      } else if (!snap.exists()) {
+      } else {
         await setDoc(docRef, {
           state: latestStateRef.current,
           updatedAt: new Date().toISOString(),

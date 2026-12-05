@@ -12,25 +12,43 @@ function ProfileForm() {
   const { state, updateProfile } = useApp();
   const [name, setName] = useState(state.profile.name);
   const [goal, setGoal] = useState<Goal>(state.profile.goal);
-  const [weightKg, setWeightKg] = useState(state.profile.weightKg);
-  const [heightCm, setHeightCm] = useState(state.profile.heightCm);
-  const [targetCalories, setTargetCalories] = useState(state.profile.targetCalories);
-  const [waterTargetMl, setWaterTargetMl] = useState(state.profile.waterTargetMl);
+  const [weightKg, setWeightKg] = useState(String(state.profile.weightKg));
+  const [heightCm, setHeightCm] = useState(String(state.profile.heightCm));
+  const [targetCalories, setTargetCalories] = useState(String(state.profile.targetCalories));
+  const [waterTargetMl, setWaterTargetMl] = useState(String(state.profile.waterTargetMl));
   const [savedNotice, setSavedNotice] = useState(false);
 
+  const clampNum = (val: string, min: number, max: number, fallback: number) => {
+    const n = Number(val);
+    if (!Number.isFinite(n) || val.trim() === "") return fallback;
+    return Math.min(max, Math.max(min, Math.round(n)));
+  };
+
   const handleAutoCalorie = () => {
-    setTargetCalories(recommendCalories(weightKg, heightCm, goal));
+    const w = clampNum(weightKg, 30, 220, state.profile.weightKg);
+    const h = clampNum(heightCm, 110, 230, state.profile.heightCm);
+    setTargetCalories(String(recommendCalories(w, h, goal)));
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    const nextWeight = clampNum(weightKg, 30, 220, state.profile.weightKg);
+    const nextHeight = clampNum(heightCm, 110, 230, state.profile.heightCm);
+    const nextCal = clampNum(targetCalories, 1000, 5000, state.profile.targetCalories);
+    const nextWater = clampNum(waterTargetMl, 1000, 5000, state.profile.waterTargetMl);
+
+    setWeightKg(String(nextWeight));
+    setHeightCm(String(nextHeight));
+    setTargetCalories(String(nextCal));
+    setWaterTargetMl(String(nextWater));
+
     updateProfile({
       name: name.trim() || "Sahabat AllFit",
       goal,
-      weightKg,
-      heightCm,
-      targetCalories,
-      waterTargetMl,
+      weightKg: nextWeight,
+      heightCm: nextHeight,
+      targetCalories: nextCal,
+      waterTargetMl: nextWater,
     });
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 1800);
@@ -78,7 +96,8 @@ function ProfileForm() {
             min={30}
             max={220}
             value={weightKg}
-            onChange={(e) => setWeightKg(Math.max(30, Number(e.target.value) || 30))}
+            onChange={(e) => setWeightKg(e.target.value)}
+            onBlur={() => setWeightKg(String(clampNum(weightKg, 30, 220, state.profile.weightKg)))}
             className="mt-1 w-full rounded-xl border border-line bg-slate-50/70 px-3 py-2.5 text-sm font-bold outline-none focus:border-brand-500"
           />
         </label>
@@ -89,7 +108,8 @@ function ProfileForm() {
             min={110}
             max={230}
             value={heightCm}
-            onChange={(e) => setHeightCm(Math.max(110, Number(e.target.value) || 110))}
+            onChange={(e) => setHeightCm(e.target.value)}
+            onBlur={() => setHeightCm(String(clampNum(heightCm, 110, 230, state.profile.heightCm)))}
             className="mt-1 w-full rounded-xl border border-line bg-slate-50/70 px-3 py-2.5 text-sm font-bold outline-none focus:border-brand-500"
           />
         </label>
@@ -101,7 +121,10 @@ function ProfileForm() {
             max={5000}
             step={50}
             value={targetCalories}
-            onChange={(e) => setTargetCalories(Math.max(1000, Number(e.target.value) || 1000))}
+            onChange={(e) => setTargetCalories(e.target.value)}
+            onBlur={() =>
+              setTargetCalories(String(clampNum(targetCalories, 1000, 5000, state.profile.targetCalories)))
+            }
             className="mt-1 w-full rounded-xl border border-line bg-slate-50/70 px-3 py-2.5 text-sm font-bold outline-none focus:border-brand-500"
           />
         </label>
@@ -113,7 +136,10 @@ function ProfileForm() {
             max={5000}
             step={250}
             value={waterTargetMl}
-            onChange={(e) => setWaterTargetMl(Math.max(1000, Number(e.target.value) || 1000))}
+            onChange={(e) => setWaterTargetMl(e.target.value)}
+            onBlur={() =>
+              setWaterTargetMl(String(clampNum(waterTargetMl, 1000, 5000, state.profile.waterTargetMl)))
+            }
             className="mt-1 w-full rounded-xl border border-line bg-slate-50/70 px-3 py-2.5 text-sm font-bold outline-none focus:border-brand-500"
           />
         </label>
