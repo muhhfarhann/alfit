@@ -177,8 +177,8 @@ export default function ProfilPage() {
 
   const syncInfo = {
     local: { label: "Penyimpanan Lokal", tone: "bg-slate-100 text-slate-700" },
-    sync: { label: "Menyinkronkan ke Firebase...", tone: "bg-sun-100 text-amber-800" },
-    synced: { label: "Tersinkron ke Firebase", tone: "bg-mint-100 text-mint-600" },
+    sync: { label: "Menyinkronkan data...", tone: "bg-sun-100 text-amber-800" },
+    synced: { label: "Data Tersinkron", tone: "bg-mint-100 text-mint-600" },
     offline: { label: "Mode Offline (Lokal Aktif)", tone: "bg-coral-100 text-coral-600" },
   }[sync];
 
@@ -226,7 +226,7 @@ export default function ProfilPage() {
         <div className="p-5 sm:p-6">
           <SectionHeader
             title="Target &amp; Data Diri"
-            subtitle="Perubahan langsung tersimpan lokal dan tersinkron ke Firestore"
+            subtitle="Perubahan langsung tersimpan otomatis di akun Anda"
           />
           {hydrated ? (
             <ProfileForm key={`${uid ?? "local"}-${state.profile.name}-${state.profile.targetCalories}`} />
@@ -242,10 +242,8 @@ export default function ProfilPage() {
           <div id="sync" className="scroll-mt-24">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-base font-bold text-ink">Sinkronisasi Firebase</h2>
-                <p className="text-xs text-muted">
-                  Anonymous Auth + Cloud Firestore (`users/{uid ? `${uid.slice(0, 8)}...` : "menunggu"}`)
-                </p>
+                <h2 className="text-base font-bold text-ink">Sinkronisasi Data</h2>
+                <p className="text-xs text-muted">Cadangan otomatis ke cloud</p>
               </div>
               <span className={`rounded-full px-3 py-1 text-xs font-bold ${syncInfo.tone}`}>
                 {syncInfo.label}
@@ -254,13 +252,12 @@ export default function ProfilPage() {
 
             <div className="mt-4 rounded-2xl border border-line bg-slate-50/70 p-3.5 text-xs text-muted space-y-1.5">
               <p>
-                <strong className="text-ink">Device UID:</strong>{" "}
+                <strong className="text-ink">ID Perangkat:</strong>{" "}
                 <span className="font-mono break-all">{uid ?? "Belum terhubung (mode lokal)"}</span>
               </p>
               <p>
-                Saat ini aplikasi memakai <strong>Anonymous Auth</strong> agar pengunjung bisa
-                langsung mencoba semua fitur tanpa form login. Login Google/Email dapat
-                ditambahkan di fase berikutnya.
+                Data Anda tersimpan otomatis di perangkat ini dan disinkronkan ke cloud tanpa
+                perlu login.
               </p>
             </div>
 
@@ -309,9 +306,9 @@ export default function ProfilPage() {
           <div>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-base font-bold text-ink">Status Aplikasi PWA</h2>
+                <h2 className="text-base font-bold text-ink">Pasang Aplikasi</h2>
                 <p className="text-xs text-muted">
-                  Install ke layar utama untuk pengalaman layaknya aplikasi native
+                  Install ke layar utama untuk akses lebih cepat
                 </p>
               </div>
               <span
@@ -328,15 +325,15 @@ export default function ProfilPage() {
             <ul className="mt-4 space-y-2 text-xs text-ink/85">
               <li className="flex items-center gap-2 rounded-xl bg-slate-50 p-2.5">
                 <Icon name="check" className="size-4 text-mint-600" />
-                <span>Manifest &amp; ikon PWA siap untuk Android, iOS, dan Desktop</span>
+                <span>Tersedia untuk Android, iOS, dan Desktop</span>
               </li>
               <li className="flex items-center gap-2 rounded-xl bg-slate-50 p-2.5">
                 <Icon name="check" className="size-4 text-mint-600" />
-                <span>Service Worker aktif untuk caching aset &amp; dukungan offline</span>
+                <span>Tetap bisa digunakan meski koneksi internet tidak stabil</span>
               </li>
               <li className="flex items-center gap-2 rounded-xl bg-slate-50 p-2.5">
                 <Icon name="check" className="size-4 text-mint-600" />
-                <span>Responsif otomatis: Bottom Bar di HP, Top Nav di Tablet/Desktop</span>
+                <span>Tampilan otomatis menyesuaikan layar HP, Tablet, dan Desktop</span>
               </li>
             </ul>
           </div>
@@ -363,7 +360,7 @@ export default function ProfilPage() {
             ) : (
               <p className="rounded-xl bg-slate-100 p-3 text-xs text-muted">
                 Di Chrome/Edge, gunakan menu browser atau ikon install di bilah alamat untuk
-                memasang AllFit sebagai PWA.
+                memasang AllFit.
               </p>
             )}
           </div>
