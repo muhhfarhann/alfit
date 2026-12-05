@@ -26,6 +26,11 @@ export default function DietPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [mealFilter, setMealFilter] = useState<MealType | "all">("all");
   const [bmiOpen, setBmiOpen] = useState(false);
+  const [currentHour, setCurrentHour] = useState(12);
+
+  useEffect(() => {
+    setCurrentHour(new Date().getHours());
+  }, []);
 
   // Toast & Undo state
   const [toast, setToast] = useState<{ text: string; undoMeal?: MealItem } | null>(null);
@@ -156,7 +161,6 @@ export default function DietPage() {
     });
   }, [recipes]);
 
-  const currentHour = new Date().getHours();
   const mlInsight = useMemo(
     () =>
       predictDietInsights({
