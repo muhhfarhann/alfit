@@ -5,6 +5,7 @@ import { Icon } from "@/components/icons";
 import { Card, ProgressRing, SectionHeader } from "@/components/ui";
 import { BmiCalculatorModal, computeBmi } from "@/components/WellnessModals";
 import { healthyRecipes, quickMeals, weeklyCalories } from "@/lib/content";
+import { predictDietInsights } from "@/lib/dietMl";
 import { useApp } from "@/lib/store";
 import { GOAL_LABEL, MEAL_LABEL, type MealType } from "@/lib/types";
 
@@ -27,6 +28,17 @@ export default function DietPage() {
   const glasses = Math.round(state.waterMl / 250);
 
   const bmi = computeBmi(state.profile.weightKg, state.profile.heightCm);
+  const mlInsight = predictDietInsights({
+    weightKg: state.profile.weightKg,
+    heightCm: state.profile.heightCm,
+    goal: state.profile.goal,
+    targetCalories,
+    totalCalories,
+    waterMl: state.waterMl,
+    waterTargetMl: waterTarget,
+    meals: state.meals,
+    weeklyHistory: weeklyCalories.slice(0, -1).map((d) => d.value),
+  });
 
   // Hitung target makro estimasi seimbang (Karbo 45%, Protein 30%, Lemak 25%)
   const macros = [
@@ -91,6 +103,45 @@ export default function DietPage() {
           <span>Kalkulator BMI ({bmi.bmi})</span>
         </button>
       </div>
+
+      {/* Prediksi & Rekomendasi Cerdas */}
+      <Card className="p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700">
+              <Icon name="sparkles" className="size-3.5" />
+              <span>Analisis &amp; Prediksi Cerdas</span>
+            </span>
+            <p className="mt-2 text-sm font-medium text-ink">{mlInsight.recommendation}</p>
+          </div>
+          <div className="grid shrink-0 grid-cols-3 gap-2.5 text-center">
+            <div className="rounded-xl bg-slate-50 px-3 py-2">
+              <p className="text-[11px] font-semibold text-muted">Skor Diet</p>
+              <p className="text-base font-extrabold text-brand-700 tabular-nums">
+                {mlInsight.adherenceScore}/100
+              </p>
+              <p className="text-[10px] font-semibold text-muted">{mlInsight.adherenceLabel}</p>
+            </div>
+            <div className="rounded-xl bg-slate-50 px-3 py-2">
+              <p className="text-[11px] font-semibold text-muted">Tren Kalori</p>
+              <p className="text-base font-extrabold text-ink tabular-nums">
+                {mlInsight.emaCalories}
+              </p>
+              <p className="text-[10px] font-semibold text-muted">kkal/hari</p>
+            </div>
+            <div className="rounded-xl bg-slate-50 px-3 py-2">
+              <p className="text-[11px] font-semibold text-muted">Proyeksi 30h</p>
+              <p className="text-base font-extrabold text-mint-600 tabular-nums">
+                {mlInsight.projectedWeight30d} kg
+              </p>
+              <p className="text-[10px] font-semibold text-muted">
+                ({mlInsight.projectedWeightDelta30d >= 0 ? "+" : ""}
+                {mlInsight.projectedWeightDelta30d} kg)
+              </p>
+            </div>
+          </div>
+        </div>
+      </Card>
 
       {/* Ringkasan Kalori & Hidrasi */}
       <div className="grid gap-4 lg:grid-cols-12">
